@@ -154,9 +154,9 @@ private lemma conformalFlow_eq {d : ℕ} {μ : Ed d → ℝ}
 private lemma expPolar_eq {d : ℕ} {μ : Ed d → ℝ}
     (hμ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) μ) {R : ℝ} (hR : 0 < R) (p : Ed d) :
     expPolar μ hR p =
-      MathlibExt.Analysis.Scattering.ConformalMukhometov3D.expPolar hμ hR p := by
+      MathlibExt.Analysis.Scattering.ConformalGeodesicFlow3D.expPolar hμ hR p := by
   funext v
-  simp only [expPolar, MathlibExt.Analysis.Scattering.ConformalMukhometov3D.expPolar]
+  simp only [expPolar, MathlibExt.Analysis.Scattering.ConformalGeodesicFlow3D.expPolar]
   rw [conformalFlow_eq hμ hR]
   rfl
 
@@ -180,7 +180,9 @@ private lemma hamFlowEps_eq {d : ℕ} {G : Ed d → Ed d →L[ℝ] Ed d}
     (hG : MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.IsCometric G)
     {R : ℝ} (hR : 0 < R) (t : ℝ) (q : Phase d) :
     hamFlowEps (metricHam G) hR t q =
-      MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.metricFlow hG hR t q := by
+      MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.hamFlow
+        (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.contDiff_metricHam hG.smooth) hR
+        (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.isCoerciveOn_metricHam hG R) t q := by
   set hH := MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.contDiff_metricHam hG.smooth
   set hc := MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.isCoerciveOn_metricHam hG R
   have hex : ∃ γ : ℝ → Phase d, γ 0 = q ∧ ∀ s, HasDerivAt γ (hamCutoffField (metricHam G) hR (γ s)) s :=
@@ -209,7 +211,10 @@ theorem curved_3d_symmetric_2tensor_tomography_strictly_convex {R ε ρ : ℝ} (
         (MathlibExt.Analysis.Scattering.CurvedPestovNoReturn3D.tilt ε) φ f) := by
     intro p hp
     have h1 := hI p hp
-    simpa only [conformalFlow_eq (MathlibExt.Analysis.Scattering.CurvedPestovNoReturn3D.contDiff_tilt ε) hR] using h1
+    rw [← h1]
+    refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
+    rw [conformalFlow_eq (MathlibExt.Analysis.Scattering.CurvedPestovNoReturn3D.contDiff_tilt ε) hR]
+    rfl
   exact MathlibExt.Analysis.Scattering.CurvedPestovStrictConvex3D.exists_eq_symDeriv_of_xray_tensor_tilt_strictlyConvex
     (R := R) (hR := hR) hε hεR hρ hρR hφ ha hb hφE hs hφs hf hfs hfΩ hI'
 
@@ -271,9 +276,30 @@ theorem general_metric_croke_volume_rigidity {d : ℕ} (hd : 0 < d)
     rwa [← hamFlowEps_eq hG₂ hR t q]
   · intro q hq
     have h1 := hτ q hq
-    simpa only [travelTimeH, MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.metricTravelTime,
-      MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.travelTimeH,
-      hamFlowEps_eq hG₁ hR, hamFlowEps_eq hG₂ hR] using h1
+    change sInf {t | 0 < t ∧ (hamFlowEps (metricHam G₁) hR t q).1 ∉ openCube d L} =
+      sInf {t | 0 < t ∧ (hamFlowEps (metricHam G₂) hR t q).1 ∉ openCube d L} at h1
+    change sInf {t | 0 < t ∧ (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.hamFlow
+        (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.contDiff_metricHam hG₁.smooth) hR
+        (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.isCoerciveOn_metricHam hG₁ R) t q).1 ∉
+        MathlibExt.Analysis.Scattering.ConformalGeodesicFlow3D.openCube d L} =
+      sInf {t | 0 < t ∧ (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.hamFlow
+        (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.contDiff_metricHam hG₂.smooth) hR
+        (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.isCoerciveOn_metricHam hG₂ R) t q).1 ∉
+        MathlibExt.Analysis.Scattering.ConformalGeodesicFlow3D.openCube d L}
+    have hset₁ : {t | 0 < t ∧ (hamFlowEps (metricHam G₁) hR t q).1 ∉ openCube d L} =
+        {t | 0 < t ∧ (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.hamFlow
+          (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.contDiff_metricHam hG₁.smooth) hR
+          (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.isCoerciveOn_metricHam hG₁ R) t q).1 ∉
+          MathlibExt.Analysis.Scattering.ConformalGeodesicFlow3D.openCube d L} := by
+      ext t; simp only [Set.mem_setOf_eq, hamFlowEps_eq hG₁ hR t q]; rfl
+    have hset₂ : {t | 0 < t ∧ (hamFlowEps (metricHam G₂) hR t q).1 ∉ openCube d L} =
+        {t | 0 < t ∧ (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.hamFlow
+          (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.contDiff_metricHam hG₂.smooth) hR
+          (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.isCoerciveOn_metricHam hG₂ R) t q).1 ∉
+          MathlibExt.Analysis.Scattering.ConformalGeodesicFlow3D.openCube d L} := by
+      ext t; simp only [Set.mem_setOf_eq, hamFlowEps_eq hG₂ hR t q]; rfl
+    rw [← hset₁, ← hset₂]
+    exact h1
 
 end Curved3DTensorTomographyMukhometovChallenge
 end
