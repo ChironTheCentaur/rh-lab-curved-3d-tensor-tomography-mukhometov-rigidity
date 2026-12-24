@@ -213,7 +213,8 @@ theorem curved_3d_symmetric_2tensor_tomography_strictly_convex {R ε ρ : ℝ} (
     have h1 := hI p hp
     rw [← h1]
     refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
-    rw [conformalFlow_eq (MathlibExt.Analysis.Scattering.CurvedPestovNoReturn3D.contDiff_tilt ε) hR]
+    dsimp only
+    rw [← conformalFlow_eq (MathlibExt.Analysis.Scattering.CurvedPestovNoReturn3D.contDiff_tilt ε) hR]
     rfl
   exact MathlibExt.Analysis.Scattering.CurvedPestovStrictConvex3D.exists_eq_symDeriv_of_xray_tensor_tilt_strictlyConvex
     (R := R) (hR := hR) hε hεR hρ hρR hφ ha hb hφE hs hφs hf hfs hfΩ hI'
@@ -291,13 +292,13 @@ theorem general_metric_croke_volume_rigidity {d : ℕ} (hd : 0 < d)
           (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.contDiff_metricHam hG₁.smooth) hR
           (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.isCoerciveOn_metricHam hG₁ R) t q).1 ∉
           MathlibExt.Analysis.Scattering.ConformalGeodesicFlow3D.openCube d L} := by
-      ext t; simp only [Set.mem_setOf_eq, hamFlowEps_eq hG₁ hR t q]; rfl
+      ext t; simp only [Set.mem_ofPred_eq, hamFlowEps_eq hG₁ hR t q]; rfl
     have hset₂ : {t | 0 < t ∧ (hamFlowEps (metricHam G₂) hR t q).1 ∉ openCube d L} =
         {t | 0 < t ∧ (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.hamFlow
           (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.contDiff_metricHam hG₂.smooth) hR
           (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.isCoerciveOn_metricHam hG₂ R) t q).1 ∉
           MathlibExt.Analysis.Scattering.ConformalGeodesicFlow3D.openCube d L} := by
-      ext t; simp only [Set.mem_setOf_eq, hamFlowEps_eq hG₂ hR t q]; rfl
+      ext t; simp only [Set.mem_ofPred_eq, hamFlowEps_eq hG₂ hR t q]; rfl
     rw [← hset₁, ← hset₂]
     exact h1
 
