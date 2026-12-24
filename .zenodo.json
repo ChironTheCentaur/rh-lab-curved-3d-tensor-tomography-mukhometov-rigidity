@@ -1,0 +1,22 @@
+{
+  "title": "Curved 3D Tensor Tomography (PSU 2015), Curved Mukhometov Rigidity & General-Metric Croke Volume Rigidity (Lean 4)",
+  "upload_type": "software",
+  "description": "Machine-checked Lean 4.36.0 formalization of curved 3D symmetric 2-tensor tomography on strictly convex balls (PSU 2015), curved small-bowl no-conjugate-points and 3D Mukhometov conformal boundary rigidity, and general-metric Croke volume rigidity via Santalo's formula.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "tensor tomography",
+    "Pestov identity",
+    "Mukhometov rigidity",
+    "Croke volume rigidity",
+    "Santalo formula",
+    "Riemannian geometry",
+    "inverse problems",
+    "formal verification"
+  ]
+}

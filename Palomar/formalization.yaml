@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Curved 3D Tensor Tomography (PSU 2015), Curved Mukhometov Conformal Rigidity & General-Metric Croke Volume Rigidity
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of three curved Riemannian geometric inverse problem milestones: solenoidal injectivity of the curved 3D 2-tensor X-ray transform on strictly convex balls (PSU 2015, zero non-trapping assumption), unconditional curved small-bowl no-conjugate-points and 3D Mukhometov conformal boundary rigidity, and Croke volume rigidity for arbitrary smooth Riemannian cometrics via general-metric Santalo.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.DG
+  - math.AP
+  msc2020:
+  - 53C65
+  - 35R30
+  - 53C22
+sources:
+- title: Invariant distributions, Beurling transforms and tensor tomography in higher dimensions
+  authors:
+  - Gabriel P. Paternain
+  - Mikko Salo
+  - Gunther Uhlmann
+  type: paper
+  location: Mathematische Annalen 363 (2015), 305-362; doi:10.1007/s00208-015-1169-0
+  relationship: adapts
+  author_endorsement: n/a
+  note: Formalizes curved 3D symmetric 2-tensor X-ray solenoidal injectivity on strictly convex balls via the curved Pestov identity and convex foliation, with no separate non-trapping hypothesis.
+- title: Rigidity and the distance between boundary points
+  authors:
+  - Christopher B. Croke
+  type: paper
+  location: Journal of Differential Geometry 33 (1991), 445-464; doi:10.4310/jdg/1214446326
+  relationship: adapts
+  author_endorsement: n/a
+  note: Formalizes general-metric Hamiltonian geodesic flow, Liouville volume preservation, general-metric Santalo formula, Croke volume rigidity for arbitrary smooth cometrics, and curved 3D Mukhometov conformal boundary rigidity.
+completeness:
+  scope: complete
+  note: All 4 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized curved 3D Pestov tensor tomography on strictly convex balls, Jacobi-field bootstrap for small curved bowls, curved Mukhometov conformal rigidity, and general-metric Hamiltonian Santalo and Croke volume rigidity.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. All geodesic flows are characterized purely via Mathlib ODE derivatives (HasDerivAt) and Classical.epsilon.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: Curved3DTensorTomographyMukhometovChallenge
+  statements:
+  - source: PSU (2015) curved 3D symmetric 2-tensor X-ray solenoidal injectivity on strictly convex balls
+    lean: Curved3DTensorTomographyMukhometovChallenge.curved_3d_symmetric_2tensor_tomography_strictly_convex
+    module: Palomar.Solution
+    status: proved
+    note: Bridges Mathlib-only ODE flow to CurvedPestovStrictConvex3D.exists_eq_symDeriv_of_xray_tensor_tilt_strictlyConvex.
+  - source: Unconditional curved small-bowl no-conjugate-points theorem in 3D
+    lean: Curved3DTensorTomographyMukhometovChallenge.curved_bowl_no_conjugate_points_3D
+    module: Palomar.Solution
+    status: proved
+    note: Bridges Mathlib-only expPolar to ConformalNoConjugateSmall3D.bowl_noConjugatePointsOn_ball.
+  - source: Curved 3D Mukhometov conformal boundary rigidity against the bowl metric
+    lean: Curved3DTensorTomographyMukhometovChallenge.mukhometov_conformal_rigidity_3D_bowl
+    module: Palomar.Solution
+    status: proved
+    note: Bridges Mathlib-only expPolar/riemDist to ConformalNoConjugateSmall3D.mukhometov_conformal_rigidity_3D_bowl.
+  - source: Croke (1991) volume rigidity for arbitrary smooth Riemannian cometrics from unit travel times
+    lean: Curved3DTensorTomographyMukhometovChallenge.general_metric_croke_volume_rigidity
+    module: Palomar.Solution
+    status: proved
+    note: Bridges Mathlib-only Hamiltonian flow to MetricCrokeVolume3D.volume_eq_of_unitTravelTime_eq.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []

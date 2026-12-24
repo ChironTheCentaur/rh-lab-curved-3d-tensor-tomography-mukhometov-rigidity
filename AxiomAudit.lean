@@ -1,0 +1,12 @@
+/-
+Copyright 2026 Skyler Niedzielski.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+-/
+module
+
+public import Palomar.Solution
+
+#print axioms Curved3DTensorTomographyMukhometovChallenge.curved_3d_symmetric_2tensor_tomography_strictly_convex
+#print axioms Curved3DTensorTomographyMukhometovChallenge.curved_bowl_no_conjugate_points_3D
+#print axioms Curved3DTensorTomographyMukhometovChallenge.mukhometov_conformal_rigidity_3D_bowl
+#print axioms Curved3DTensorTomographyMukhometovChallenge.general_metric_croke_volume_rigidity
