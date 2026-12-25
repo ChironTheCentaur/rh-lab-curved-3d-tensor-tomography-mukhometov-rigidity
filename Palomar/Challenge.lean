@@ -136,9 +136,11 @@ noncomputable def travelTimeH {d : ℕ} (H : Phase d → ℝ) {R : ℝ} (hR : 0 
 
 /-- **Curved 3D Symmetric 2-Tensor Tomography on Strictly Convex Balls (PSU 2015):**
 for the negatively curved conformal metric `e^{2 ε x₀} δ` (`0 ≤ ε`, `ε (R + 1) ≤ 1/6`) on `B(0, ρ)`
-(`0 < ρ ≤ R`), any symmetric `C³` 2-tensor `f` supported in `B(0, ρ)` whose geodesic X-ray integral
-vanishes over all geodesics through `∂B(0, ρ)` is a potential tensor `f = dˢ W` for a `C³` covector
-field `W` vanishing on `∂B(0, ρ)` (zero non-trapping assumption). -/
+(`0 < ρ ≤ R`), given a `C³` energy cutoff `φ` supported in `[a, b] ⊆ [3/4, 5/4]` with `φ(s²) ≠ 0`
+(`s > 0`), any symmetric `C³` 2-tensor `f` supported in `B(0, ρ)` whose energy-weighted geodesic
+X-ray integral `XRayLineVanishes (tilt ε) hR (ball 0 ρ) (tensorDatum (tilt ε) φ f)` vanishes over
+all geodesics starting on `∂B(0, ρ)` is a potential tensor `f = dˢ W` for a `C³` covector field `W`
+vanishing on `∂B(0, ρ)` (zero non-trapping assumption). -/
 theorem curved_3d_symmetric_2tensor_tomography_strictly_convex {R ε ρ : ℝ} (hR : 0 < R)
     (hε : 0 ≤ ε) (hεR : ε * (R + 1) ≤ 1 / 6) (hρ : 0 < ρ) (hρR : ρ ≤ R)
     {φ : ℝ → ℝ} (hφ : ContDiff ℝ 3 φ) {a b : ℝ} (ha : 3 / 4 ≤ a) (hb : b ≤ 5 / 4)
@@ -161,9 +163,12 @@ theorem curved_bowl_no_conjugate_points_3D {ε R L'' : ℝ} (hR : 0 < R) (hε : 
   sorry
 
 /-- **Curved 3D Mukhometov Conformal Boundary Rigidity against the Bowl Metric:**
-any smooth conformal metric `e^{2μ} I` satisfying the gradient/convexity/no-conjugate-points
-hypotheses on `B(0, L''/2)` that has the same Riemannian boundary distances on `∂Q_L` as the curved
-bowl metric `e^{2 ε ‖x‖²} I` must satisfy `μ = ε ‖x‖²` everywhere on `closure Q_L`. -/
+for `0 < L < L'`, `√3 L' < L''`, `√3 (L''/2) ≤ R`, and `0 ≤ ε` with `400 ε (5 √3 L''/2 + 1)² ≤ 1`,
+any smooth conformal factor `μ` satisfying `6 ‖x‖ ‖∇μ(x)‖ ≤ 1` and `|μ(x)| ≤ M` on
+`closedBall 0 (√3 L''/2)`, radial convexity `-1 < fderiv ℝ μ x x` on `sphere 0 (L''/2)`, and
+`NoConjugatePointsOn μ hR (ball 0 (L''/2))` whose Riemannian boundary distances on `∂Q_L` (over
+`C¹` curves in `closure Q_L`) match the curved bowl metric `e^{2 ε ‖x‖²} I` satisfies
+`μ = ε ‖x‖²` everywhere on `closure Q_L`. -/
 theorem mukhometov_conformal_rigidity_3D_bowl {μ : Ed 3 → ℝ}
     (hμ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) μ)
     {ε R : ℝ} (hR : 0 < R) (hε : 0 ≤ ε) {L L' L'' : ℝ} (hL : 0 < L) (hLL : L < L')
